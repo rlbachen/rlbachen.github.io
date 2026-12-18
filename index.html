@@ -66,7 +66,7 @@
   --display:"Bricolage Grotesque Variable","Bricolage Grotesque",system-ui,sans-serif;
   --text:"Newsreader Variable","Newsreader",Georgia,serif;
   --code:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --wrap:68rem;
+  --wrap:72rem;
 }
 :root[data-theme="dark"]{
   --paper:#0A0E1C;
@@ -101,7 +101,7 @@
   }
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+html{font-size:clamp(100%,.5rem + .52vw,125%);scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:1.125rem;line-height:1.6;font-optical-sizing:auto}
 a{color:var(--magma);text-underline-offset:.18em;text-decoration-thickness:.06em}
 a:hover{text-decoration-thickness:.12em}
@@ -158,7 +158,20 @@ code{font-family:var(--code);font-size:.85em}
 .card h3{font-size:clamp(1.5rem,2.8vw,1.875rem);font-weight:700;letter-spacing:-.025em}
 .card p{max-width:40rem}
 .card h3 + p{margin-top:.8rem}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
+.panel{display:none}
+@media (min-width:60.01rem){
+  .research{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem}
+  .research .card{margin-top:0;display:flex;flex-direction:column}
+  .research .split{display:flex;flex-direction:column;flex:1}
+  .research .split > div{display:flex;flex-direction:column;flex:1}
+  .research .thumb,.research .panel{order:-1}
+  .research .linkrow{margin-top:auto;padding-top:1.1rem}
+  .panel{display:flex;flex-direction:column;justify-content:center;gap:.6rem;aspect-ratio:2/1;border-radius:1rem;padding:0 9%;text-decoration:none;color:#fff;background:linear-gradient(180deg,#4A1D6E 0%,#1B1038 100%)}
+  .panel b{font-family:var(--display);font-weight:800;font-size:clamp(2.25rem,4.2vw,3.25rem);letter-spacing:-.035em;line-height:1}
+  .panel span{font-family:var(--display);font-weight:500;font-size:1.0625rem;line-height:1.35;max-width:22rem;color:#E6DDF3}
+  .panel code{font-size:.8125rem;color:#C9B8E0;margin-top:.35rem}
+}
 .wordmark{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:700;font-size:1.0625rem;margin-bottom:.9rem}
 .wordmark img{width:2rem;height:2rem}
 .wordmark .gh{margin:0 0 0 .5rem}
@@ -215,7 +228,6 @@ footer{border-top:1px solid var(--rule);padding-block:2rem 3rem;color:var(--slat
 
 @media (max-width:60rem){
   .repos{grid-template-columns:minmax(0,1fr)}
-  .split{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:48rem){
   body{font-size:1.0625rem}
@@ -280,6 +292,7 @@ footer{border-top:1px solid var(--rule);padding-block:2rem 3rem;color:var(--slat
 
   <section class="sec" id="research">
     <h2>Research</h2>
+    <div class="research">
 
     <article class="card">
       <div class="split">
@@ -304,15 +317,26 @@ footer{border-top:1px solid var(--rule);padding-block:2rem 3rem;color:var(--slat
     </article>
 
     <article class="card">
-      <div class="wordmark"><span>un-CNN</span><div class="gh" data-repo="epics-lab/untrained-cnn" data-stars="7" data-forks="3"></div></div>
-      <h3>Untrained convolutional neural networks</h3>
-      <p>un-CNN is a 3D convolutional network whose weights are set once from a fixed random seed and never trained. With no training at all, it extracts structural MRI features as well as or better than large pretrained foundation models.</p>
-      <div class="linkrow">
-        <a href="https://www.biorxiv.org/content/10.64898/2026.06.07.730652v1">Preprint</a>
-        <a href="https://github.com/epics-lab/untrained-cnn">Code</a>
-        <a href="https://huggingface.co/epics-lab/untrained-cnn">Hugging Face</a>
+      <div class="split">
+      <div>
+        <div class="wordmark"><span>un-CNN</span><div class="gh" data-repo="epics-lab/untrained-cnn" data-stars="7" data-forks="3"></div></div>
+        <h3>Untrained convolutional neural networks</h3>
+        <p>un-CNN is a 3D convolutional network whose weights are set once from a fixed random seed and never trained. With no training at all, it extracts structural MRI features as well as or better than large pretrained foundation models.</p>
+        <div class="linkrow">
+          <a href="https://www.biorxiv.org/content/10.64898/2026.06.07.730652v1">Preprint</a>
+          <a href="https://github.com/epics-lab/untrained-cnn">Code</a>
+          <a href="https://huggingface.co/epics-lab/untrained-cnn">Hugging Face</a>
+        </div>
+      </div>
+      <a class="panel" href="https://github.com/epics-lab/untrained-cnn" aria-label="un-CNN on GitHub">
+        <b>un-CNN</b>
+        <span>An untrained 3D CNN feature extractor for structural brain MRI</span>
+        <code>pip install uncnn</code>
+      </a>
       </div>
     </article>
+
+    </div>
   </section>
 
   <section class="sec" id="projects">
