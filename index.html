@@ -33,6 +33,14 @@
   ]
 }
 </script>
+<script>
+(function(){
+  var t=null;
+  try{ t=localStorage.getItem('theme'); }catch(e){}
+  if(t!=='light'&&t!=='dark'){ t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }
+  document.documentElement.setAttribute('data-theme',t);
+})();
+</script>
 <style>
 :root{
   --paper:#F2F4F8;
@@ -41,13 +49,51 @@
   --slate:#55607A;
   --rule:#D5DAE5;
   --night:#0C1228;
+  --hero:#0C1228;
+  --bar:rgba(242,244,248,.94);
   --magma:#9C2A6B;
   --magma-soft:#F6E3EE;
   --glow:#FEC287;
+  --btn-bg:#101935;
+  --btn-fg:#FFFFFF;
+  --btn-hover:#9C2A6B;
+  color-scheme:light;
   --display:"Bricolage Grotesque Variable","Bricolage Grotesque",system-ui,sans-serif;
   --text:"Newsreader Variable","Newsreader",Georgia,serif;
   --code:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --wrap:68rem;
+}
+:root[data-theme="dark"]{
+  --paper:#0A0E1C;
+  --sheet:#141A31;
+  --ink:#E8EBF5;
+  --slate:#9BA6C1;
+  --rule:#262E4C;
+  --hero:#121937;
+  --bar:rgba(10,14,28,.9);
+  --magma:#F591C1;
+  --magma-soft:#3B1E36;
+  --btn-bg:#FEC287;
+  --btn-fg:#0C1228;
+  --btn-hover:#FFD3A6;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]){
+    --paper:#0A0E1C;
+    --sheet:#141A31;
+    --ink:#E8EBF5;
+    --slate:#9BA6C1;
+    --rule:#262E4C;
+    --hero:#121937;
+    --bar:rgba(10,14,28,.9);
+    --magma:#F591C1;
+    --magma-soft:#3B1E36;
+    --btn-bg:#FEC287;
+    --btn-fg:#0C1228;
+    --btn-hover:#FFD3A6;
+    color-scheme:dark;
+  }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
@@ -64,7 +110,7 @@ code{font-family:var(--code);font-size:.85em}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:1rem;top:1rem;background:var(--sheet);padding:.5rem 1rem;z-index:10}
 
-.top{position:sticky;top:0;z-index:5;background:rgba(242,244,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top{position:sticky;top:0;z-index:5;background:var(--bar);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;padding-block:.7rem}
 .brand{font-family:var(--display);font-weight:700;font-size:1.125rem;color:var(--ink);text-decoration:none;white-space:nowrap}
 .top nav{min-width:0;display:flex;align-items:center;gap:1.25rem}
@@ -72,10 +118,16 @@ code{font-family:var(--code);font-size:.85em}
 .top nav ul::-webkit-scrollbar{display:none}
 .top nav ul a{font-family:var(--display);font-size:.95rem;font-weight:500;color:var(--slate);text-decoration:none;white-space:nowrap}
 .top nav ul a:hover{color:var(--ink)}
-.cv{font-family:var(--display);font-size:.95rem;font-weight:700;text-decoration:none;white-space:nowrap;background:var(--ink);color:#fff;border-radius:999px;padding:.4rem 1.05rem;flex:none}
-.cv:hover{background:var(--magma)}
+.cv{font-family:var(--display);font-size:.95rem;font-weight:700;text-decoration:none;white-space:nowrap;background:var(--btn-bg);color:var(--btn-fg);border-radius:999px;padding:.4rem 1.05rem;flex:none}
+.cv:hover{background:var(--btn-hover)}
+.theme{flex:none;width:2.2rem;height:2.2rem;display:grid;place-items:center;cursor:pointer;border-radius:50%;border:1.5px solid var(--rule);background:transparent;color:var(--ink);padding:0}
+.theme:hover{border-color:var(--magma);color:var(--magma)}
+.theme svg{width:1.1rem;height:1.1rem;fill:currentColor}
+.theme .sun{display:none}
+:root[data-theme="dark"] .theme .sun{display:block}
+:root[data-theme="dark"] .theme .moon{display:none}
 
-.hero{background:var(--night);color:#E4E8F5}
+.hero{background:var(--hero);color:#E4E8F5}
 .hero-in{padding-block:clamp(2.75rem,7vw,5.5rem);display:grid;grid-template-columns:minmax(0,1fr) clamp(13rem,26vw,19rem);gap:clamp(1.5rem,5vw,4rem);align-items:center}
 .portrait{grid-column:2;grid-row:1;width:100%;aspect-ratio:1;object-fit:cover;border-radius:1.5rem}
 .hero-in > div{grid-column:1;grid-row:1;min-width:0}
@@ -106,6 +158,7 @@ code{font-family:var(--code);font-size:.85em}
 .wordmark img{width:2rem;height:2rem}
 .wordmark .gh{margin:0 0 0 .5rem}
 .thumb{display:block;border-radius:1rem;overflow:hidden}
+:root[data-theme="dark"] .cmd{background:#0A0E1C}
 .thumb img{width:100%}
 .stats{display:flex;flex-wrap:wrap;gap:.5rem 2.25rem;margin:1.1rem 0 0}
 .stats div{display:flex;flex-direction:column-reverse}
@@ -188,6 +241,10 @@ footer{border-top:1px solid var(--rule);padding-block:2rem 3rem;color:var(--slat
         <li><a href="#talks">Talks</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <button class="theme" id="theme" type="button" aria-label="Switch to dark appearance">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a.75.75 0 0 0-1-.9 9.9 9.9 0 1 0 12.9 12.9.75.75 0 0 0-.9-1Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 16.5a1 1 0 0 1 1 1V21a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1ZM2 12a1 1 0 0 1 1-1h1.5a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm16.5 0a1 1 0 0 1 1-1H21a1 1 0 1 1 0 2h-1.5a1 1 0 0 1-1-1ZM4.9 4.9a1 1 0 0 1 1.4 0L7.4 6A1 1 0 0 1 6 7.4L4.9 6.300a1 1 0 0 1 0-1.4Zm11.700 11.700a1 1 0 0 1 1.4 0l1.100 1.100a1 1 0 0 1-1.4 1.4L16.600 18a1 1 0 0 1 0-1.4ZM19.100 4.900a1 1 0 0 1 0 1.4L18 7.400A1 1 0 0 1 16.600 6l1.100-1.100a1 1 0 0 1 1.400 0ZM7.400 16.600a1 1 0 0 1 0 1.400l-1.100 1.100a1 1 0 0 1-1.400-1.400L6 16.600a1 1 0 0 1 1.400 0Z"/></svg>
+      </button>
       <a class="cv" href="https://rlbachen.github.io/Arel_Encin_CV.pdf">CV</a>
     </nav>
   </div>
@@ -389,7 +446,7 @@ footer{border-top:1px solid var(--rule);padding-block:2rem 3rem;color:var(--slat
 
   function show(el,repo,d){
     var base='https://github.com/'+repo;
-    el.innerHTML='<a href="'+base+'/stargazers" aria-label="'+d.s+' stars on GitHub">'+STAR+'<span>'+fmt(d.s)+'</span></a>'+
+    el.innerHTML='<a href="'+base+'" title="Star this repository on GitHub" aria-label="Star this repository on GitHub, '+d.s+' stars so far">'+STAR+'<span>'+fmt(d.s)+'</span></a>'+
                  '<a href="'+base+'/forks" aria-label="'+d.f+' forks on GitHub">'+FORK+'<span>'+fmt(d.f)+'</span></a>';
     el.hidden=!(d.s||d.f);
   }
@@ -411,6 +468,18 @@ footer{border-top:1px solid var(--rule);padding-block:2rem 3rem;color:var(--slat
         write(key,d); all(d);
       })
       .catch(function(){});
+  });
+
+  var themeBtn=document.getElementById('theme'), root=document.documentElement;
+  function labelTheme(){
+    themeBtn.setAttribute('aria-label',root.getAttribute('data-theme')==='dark'?'Switch to light appearance':'Switch to dark appearance');
+  }
+  labelTheme();
+  themeBtn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{ localStorage.setItem('theme',next); }catch(e){}
+    labelTheme();
   });
 
   document.querySelectorAll('[data-copy]').forEach(function(b){
