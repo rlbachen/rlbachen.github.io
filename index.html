@@ -168,18 +168,13 @@ code{font-family:var(--code);font-size:.85em}
 .card p{max-width:40rem}
 .card h3 + p{margin-top:.8rem}
 .split{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
-.panel{display:none}
 @media (min-width:60.01rem){
   .research{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem}
   .research .card{margin-top:0;display:flex;flex-direction:column}
   .research .split{display:flex;flex-direction:column;flex:1}
   .research .split > div{display:flex;flex-direction:column;flex:1}
-  .research .thumb,.research .panel{order:-1}
+  .research .thumb{order:-1}
   .research .linkrow{margin-top:auto;padding-top:1.1rem}
-  .panel{display:flex;flex-direction:column;justify-content:center;gap:.6rem;aspect-ratio:2/1;border-radius:1rem;padding:0 9%;text-decoration:none;color:#fff;background:linear-gradient(180deg,#4A1D6E 0%,#1B1038 100%)}
-  .panel b{font-family:var(--display);font-weight:800;font-size:clamp(2.25rem,4.2vw,3.25rem);letter-spacing:-.035em;line-height:1}
-  .panel span{font-family:var(--display);font-weight:500;font-size:1.0625rem;line-height:1.35;max-width:22rem;color:#E6DDF3}
-  .panel code{font-size:.8125rem;color:#C9B8E0;margin-top:.35rem}
 }
 .wordmark{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:700;font-size:1.0625rem;margin-bottom:.9rem}
 .wordmark img{width:2rem;height:2rem}
@@ -339,11 +334,7 @@ footer{border-top:1px solid var(--rule);padding-block:2rem 3rem;color:var(--slat
           <a href="https://huggingface.co/epics-lab/untrained-cnn">Hugging Face</a>
         </div>
       </div>
-      <a class="panel" href="https://github.com/epics-lab/untrained-cnn" aria-label="un-CNN on GitHub">
-        <b>un-CNN</b>
-        <span>An untrained 3D CNN feature extractor for structural brain MRI</span>
-        <code>pip install uncnn</code>
-      </a>
+      <a class="thumb" href="https://github.com/epics-lab/untrained-cnn"><img src="assets/uncnn-social.webp" width="1280" height="640" alt="un-CNN: weights drawn once from a random seed, never trained"></a>
       </div>
     </article>
 
