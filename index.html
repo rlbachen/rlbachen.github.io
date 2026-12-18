@@ -447,7 +447,7 @@ footer{border-top:1px solid var(--rule);padding-block:2rem 3rem;color:var(--slat
   function show(el,repo,d){
     var base='https://github.com/'+repo;
     el.innerHTML='<a href="'+base+'" title="Star this repository on GitHub" aria-label="Star this repository on GitHub, '+d.s+' stars so far">'+STAR+'<span>'+fmt(d.s)+'</span></a>'+
-                 '<a href="'+base+'/forks" aria-label="'+d.f+' forks on GitHub">'+FORK+'<span>'+fmt(d.f)+'</span></a>';
+                 '<a href="'+base+'/fork" title="Fork this repository on GitHub" aria-label="Fork this repository on GitHub, '+d.f+' forks so far">'+FORK+'<span>'+fmt(d.f)+'</span></a>';
     el.hidden=!(d.s||d.f);
   }
 
