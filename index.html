@@ -83,10 +83,12 @@ code{font-family:var(--code);font-size:.85em}
 .lead{font-size:clamp(1.2rem,2.2vw,1.4rem);line-height:1.5;margin:1.75rem 0 0;max-width:40rem}
 .lead a{color:#fff}
 .profiles{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem;font-family:var(--display);font-weight:600;font-size:.95rem}
-.profiles a{display:block;text-decoration:none;color:#E4E8F5;border:1.5px solid #3A4468;border-radius:999px;padding:.4rem 1rem}
+.profiles a{display:flex;align-items:center;gap:.5rem;text-decoration:none;color:#E4E8F5;border:1.5px solid #3A4468;border-radius:999px;padding:.4rem 1rem}
 .profiles a:hover{border-color:var(--glow);color:var(--glow)}
 .profiles a.primary{background:var(--glow);border-color:var(--glow);color:var(--night)}
 .profiles a.primary:hover{filter:brightness(1.08);color:var(--night)}
+.ico{width:1.05em;height:1.05em;flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ico-svg{width:1.1em;height:1.1em;flex:none;fill:currentColor}
 .hero :focus-visible{outline-color:var(--glow)}
 
 .sec{padding-block:clamp(2.75rem,6vw,4.25rem)}
@@ -102,6 +104,7 @@ code{font-family:var(--code);font-size:.85em}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center}
 .wordmark{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:700;font-size:1.0625rem;margin-bottom:.9rem}
 .wordmark img{width:2rem;height:2rem}
+.wordmark .gh{margin:0 0 0 .5rem}
 .thumb{display:block;border-radius:1rem;overflow:hidden}
 .thumb img{width:100%}
 .stats{display:flex;flex-wrap:wrap;gap:.5rem 2.25rem;margin:1.1rem 0 0}
@@ -199,13 +202,13 @@ footer{border-top:1px solid var(--rule);padding-block:2rem 3rem;color:var(--slat
       <h1>Arel Encin</h1>
       <p class="lead">I am a machine learning researcher at the Krembil Centre for Neuroinformatics, CAMH, and I study Cognitive Neuroscience at the University of Toronto. I work on machine learning for health, neuroimaging, foundation models and untrained neural networks.</p>
       <ul class="profiles">
-        <li><a class="primary" href="#contact">Contact</a></li>
-        <li><a href="https://scholar.google.com/citations?user=lZEYy3kAAAAJ">Google Scholar</a></li>
-        <li><a href="https://github.com/rlbachen">GitHub</a></li>
-        <li><a href="https://orcid.org/0009-0005-1351-8428">ORCID</a></li>
-        <li><a href="https://www.linkedin.com/in/arelencin/">LinkedIn</a></li>
-        <li><a href="https://huggingface.co/rlbachen/">Hugging Face</a></li>
-        <li><a href="https://www.alphaxiv.org/@arel-encin">alphaXiv</a></li>
+        <li><a class="primary" href="#contact"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Zm1.3 2 7.7 5.6 7.7-5.6Zm15.7 2.2-7.4 5.4a1 1 0 0 1-1.2 0L4 9.7v6.8h16Z"/></svg>Contact</a></li>
+        <li><a href="https://scholar.google.com/citations?user=lZEYy3kAAAAJ"><span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/googlescholar.svg)" aria-hidden="true"></span>Google Scholar</a></li>
+        <li><a href="https://github.com/rlbachen"><span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/github.svg)" aria-hidden="true"></span>GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0005-1351-8428"><span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/orcid.svg)" aria-hidden="true"></span>ORCID</a></li>
+        <li><a href="https://www.linkedin.com/in/arelencin/"><span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/svgs/brands/linkedin.svg)" aria-hidden="true"></span>LinkedIn</a></li>
+        <li><a href="https://huggingface.co/rlbachen/"><span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/huggingface.svg)" aria-hidden="true"></span>Hugging Face</a></li>
+        <li><a href="https://www.alphaxiv.org/@arel-encin"><span class="ico" style="--i:url(https://cdn.jsdelivr.net/npm/simple-icons@16.41.0/icons/alphaxiv.svg)" aria-hidden="true"></span>alphaXiv</a></li>
       </ul>
       </div>
     </div>
@@ -219,7 +222,7 @@ footer{border-top:1px solid var(--rule);padding-block:2rem 3rem;color:var(--slat
     <article class="card">
       <div class="split">
       <div>
-        <div class="wordmark"><img src="assets/brainfmbench-logo.png" width="192" height="192" alt=""><span>BrainFMBench</span></div>
+        <div class="wordmark"><img src="assets/brainfmbench-logo.png" width="192" height="192" alt=""><span>BrainFMBench</span><div class="gh" data-repo="epics-lab/BrainFMBench" data-stars="34" data-forks="12"></div></div>
         <h3>Benchmarking brain MRI foundation models</h3>
         <p>BrainFMBench is a living benchmark for structural brain MRI foundation models. Research groups submit a model by pull request, every model is run as a frozen encoder on the same subjects, and the public leaderboard updates automatically.</p>
         <dl class="stats">
@@ -390,17 +393,23 @@ footer{border-top:1px solid var(--rule);padding-block:2rem 3rem;color:var(--slat
     el.hidden=!(d.s||d.f);
   }
 
+  var groups={};
   document.querySelectorAll('[data-repo]').forEach(function(el){
-    var repo=el.getAttribute('data-repo'), key='gh:'+repo, cached=read(key);
+    var repo=el.getAttribute('data-repo');
+    (groups[repo]=groups[repo]||[]).push(el);
     show(el,repo,{s:+el.getAttribute('data-stars'),f:+el.getAttribute('data-forks')});
-    if(cached && Date.now()-cached.t<TTL){ show(el,repo,cached); return; }
+  });
+  Object.keys(groups).forEach(function(repo){
+    var key='gh:'+repo, cached=read(key);
+    function all(d){ groups[repo].forEach(function(el){ show(el,repo,d); }); }
+    if(cached){ all(cached); if(Date.now()-cached.t<TTL) return; }
     fetch('https://api.github.com/repos/'+repo,{headers:{Accept:'application/vnd.github+json'}})
       .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(j){
         var d={s:j.stargazers_count,f:j.forks_count,t:Date.now()};
-        write(key,d); show(el,repo,d);
+        write(key,d); all(d);
       })
-      .catch(function(){ if(cached) show(el,repo,cached); });
+      .catch(function(){});
   });
 
   document.querySelectorAll('[data-copy]').forEach(function(b){
