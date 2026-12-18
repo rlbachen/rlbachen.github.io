@@ -119,6 +119,7 @@ code{font-family:var(--code);font-size:.85em}
 .role{font-family:var(--display);font-size:.9rem;font-weight:500;color:var(--slate);margin:.35rem 0 .7rem}
 .repo p.about{font-size:1.0625rem;line-height:1.5;margin-bottom:1rem}
 .gh{display:flex;gap:.5rem;margin-bottom:1rem;font-family:var(--display);font-size:.9rem;font-weight:600}
+.gh[hidden]{display:none}
 .gh a{display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:999px;padding:.25rem .7rem}
 .gh a:hover{background:var(--magma-soft);color:var(--magma)}
 .gh svg{width:.95rem;height:.95rem;fill:currentColor}
@@ -255,7 +256,7 @@ footer{border-top:1px solid var(--rule);padding-block:2rem 3rem;color:var(--slat
       <article class="repo">
         <div class="repo-head"><img src="assets/brainfmbench-logo.png" width="192" height="192" alt=""><h3><a href="https://github.com/epics-lab/BrainFMBench">BrainFMBench</a></h3></div>
         <p class="role">Lead developer</p>
-        <div class="gh" data-repo="epics-lab/BrainFMBench"><a href="https://github.com/epics-lab/BrainFMBench/stargazers">Stars</a><a href="https://github.com/epics-lab/BrainFMBench/forks">Forks</a></div>
+        <div class="gh" data-repo="epics-lab/BrainFMBench" data-stars="34" data-forks="12"></div>
         <p class="about">Living benchmark for structural MRI foundation models.</p>
         <div class="linkrow">
           <a href="https://github.com/epics-lab/BrainFMBench">GitHub</a>
@@ -268,7 +269,7 @@ footer{border-top:1px solid var(--rule);padding-block:2rem 3rem;color:var(--slat
       <article class="repo">
         <div class="repo-head"><h3><a href="https://github.com/epics-lab/untrained-cnn">uncnn</a></h3></div>
         <p class="role">Lead developer</p>
-        <div class="gh" data-repo="epics-lab/untrained-cnn"><a href="https://github.com/epics-lab/untrained-cnn/stargazers">Stars</a><a href="https://github.com/epics-lab/untrained-cnn/forks">Forks</a></div>
+        <div class="gh" data-repo="epics-lab/untrained-cnn" data-stars="7" data-forks="3"></div>
         <p class="about">Untrained 3D CNN feature extractor, installable with pip.</p>
         <div class="cmd"><code>pip install uncnn</code><button type="button" data-copy="pip install uncnn">Copy</button></div>
         <div class="linkrow">
@@ -281,7 +282,7 @@ footer{border-top:1px solid var(--rule);padding-block:2rem 3rem;color:var(--slat
       <article class="repo">
         <div class="repo-head"><h3><a href="https://github.com/rlbachen/cat12-segment-smooth">cat12-segment-smooth</a></h3></div>
         <p class="role">Sole developer</p>
-        <div class="gh" data-repo="rlbachen/cat12-segment-smooth"><a href="https://github.com/rlbachen/cat12-segment-smooth/stargazers">Stars</a><a href="https://github.com/rlbachen/cat12-segment-smooth/forks">Forks</a></div>
+        <div class="gh" data-repo="rlbachen/cat12-segment-smooth" data-stars="0" data-forks="0" hidden></div>
         <p class="about">Docker image adding smoothing to CAT12 segmentation. Over 41,000 pulls.</p>
         <div class="cmd"><code>docker pull rlbachen/cat12-segment-smooth</code><button type="button" data-copy="docker pull rlbachen/cat12-segment-smooth">Copy</button></div>
         <div class="linkrow">
@@ -386,15 +387,12 @@ footer{border-top:1px solid var(--rule);padding-block:2rem 3rem;color:var(--slat
     var base='https://github.com/'+repo;
     el.innerHTML='<a href="'+base+'/stargazers" aria-label="'+d.s+' stars on GitHub">'+STAR+'<span>'+fmt(d.s)+'</span></a>'+
                  '<a href="'+base+'/forks" aria-label="'+d.f+' forks on GitHub">'+FORK+'<span>'+fmt(d.f)+'</span></a>';
-  }
-  function label(el,repo){
-    var base='https://github.com/'+repo;
-    el.innerHTML='<a href="'+base+'/stargazers">'+STAR+'<span>Stars</span></a><a href="'+base+'/forks">'+FORK+'<span>Forks</span></a>';
+    el.hidden=!(d.s||d.f);
   }
 
   document.querySelectorAll('[data-repo]').forEach(function(el){
     var repo=el.getAttribute('data-repo'), key='gh:'+repo, cached=read(key);
-    label(el,repo);
+    show(el,repo,{s:+el.getAttribute('data-stars'),f:+el.getAttribute('data-forks')});
     if(cached && Date.now()-cached.t<TTL){ show(el,repo,cached); return; }
     fetch('https://api.github.com/repos/'+repo,{headers:{Accept:'application/vnd.github+json'}})
       .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
